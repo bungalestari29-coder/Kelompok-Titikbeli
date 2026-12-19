@@ -1,1 +1,15 @@
+name: CI
 
+on:
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify repository files
+        run: |
+          test -f README.md
+          ls -la
